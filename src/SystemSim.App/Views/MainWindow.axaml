@@ -1,0 +1,63 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:SystemSim.App.ViewModels"
+        xmlns:views="using:SystemSim.App.Views"
+        x:Class="SystemSim.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="{Binding Title}"
+        Width="1280" Height="800"
+        MinWidth="800" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+
+    <!-- Shortcuts work anywhere in the window. The menu's InputGesture only displays them. -->
+    <Window.KeyBindings>
+        <KeyBinding Gesture="Delete" Command="{Binding Diagram.DeleteSelectedCommand}" />
+        <KeyBinding Gesture="Ctrl+OemPlus" Command="{Binding Diagram.ZoomInCommand}" />
+        <KeyBinding Gesture="Ctrl+Add" Command="{Binding Diagram.ZoomInCommand}" />
+        <KeyBinding Gesture="Ctrl+OemMinus" Command="{Binding Diagram.ZoomOutCommand}" />
+        <KeyBinding Gesture="Ctrl+Subtract" Command="{Binding Diagram.ZoomOutCommand}" />
+        <KeyBinding Gesture="Ctrl+D0" Command="{Binding Diagram.ResetZoomCommand}" />
+    </Window.KeyBindings>
+
+    <DockPanel>
+        <Menu DockPanel.Dock="Top">
+            <MenuItem Header="_File">
+                <!-- Their commands are set in MainWindow.axaml.cs: dialogs and windows are a view job. -->
+                <MenuItem x:Name="ExportPngMenuItem" Header="Export as _PNG..." />
+                <Separator />
+                <MenuItem x:Name="SettingsMenuItem" Header="_Settings..." InputGesture="Ctrl+OemComma" />
+                <Separator />
+                <MenuItem Header="E_xit" Click="OnExitClick" />
+            </MenuItem>
+            <MenuItem Header="_Edit">
+                <MenuItem Header="_Delete" InputGesture="Delete" Command="{Binding Diagram.DeleteSelectedCommand}" />
+            </MenuItem>
+            <MenuItem Header="_View">
+                <MenuItem Header="Zoom _In" InputGesture="Ctrl+OemPlus" Command="{Binding Diagram.ZoomInCommand}" />
+                <MenuItem Header="Zoom _Out" InputGesture="Ctrl+OemMinus" Command="{Binding Diagram.ZoomOutCommand}" />
+                <MenuItem Header="_Reset Zoom" InputGesture="Ctrl+D0" Command="{Binding Diagram.ResetZoomCommand}" />
+            </MenuItem>
+        </Menu>
+
+        <Border DockPanel.Dock="Bottom"
+                Background="{DynamicResource PanelBackgroundBrush}"
+                BorderBrush="{DynamicResource PanelBorderBrush}"
+                BorderThickness="0,1,0,0"
+                Padding="12,4">
+            <DockPanel>
+                <TextBlock DockPanel.Dock="Right"
+                           Text="{Binding Diagram.ZoomPercent, StringFormat='Zoom {0}'}"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}" />
+                <TextBlock Text="Drag components from the left  ·  Drag the ● on a component to connect  ·  Delete removes the selection  ·  Scroll to zoom  ·  Drag empty space to pan"
+                           FontSize="12"
+                           Foreground="{DynamicResource TextSecondaryBrush}"
+                           TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+        </Border>
+
+        <views:Sidebar DockPanel.Dock="Left" Width="220" />
+
+        <views:SystemView DataContext="{Binding Diagram}" />
+    </DockPanel>
+</Window>

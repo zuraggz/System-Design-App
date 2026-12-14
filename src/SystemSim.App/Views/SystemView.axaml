@@ -1,0 +1,137 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:SystemSim.App.ViewModels"
+             xmlns:controls="using:SystemSim.App.Controls"
+             x:Class="SystemSim.App.Views.SystemView"
+             x:DataType="vm:DiagramViewModel">
+
+    <UserControl.Styles>
+        <!-- A component box. -->
+        <Style Selector="Border.body">
+            <Setter Property="Background" Value="{DynamicResource NodeBackgroundBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="BoxShadow" Value="0 1 4 0 #26000000" />
+        </Style>
+        <Style Selector="Panel.node.selected > Border.body">
+            <Setter Property="BorderThickness" Value="2.5" />
+            <Setter Property="BoxShadow" Value="0 0 0 4 #552563EB" />
+        </Style>
+
+        <!-- The connector dot: hidden until the pointer is over its component. -->
+        <Style Selector="Ellipse.connector">
+            <Setter Property="Fill" Value="{DynamicResource NodeBackgroundBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource AccentBrush}" />
+            <Setter Property="StrokeThickness" Value="2" />
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="Panel.node:pointerover > Ellipse.connector">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+        <Style Selector="Ellipse.connector:pointerover">
+            <Setter Property="Fill" Value="{DynamicResource AccentBrush}" />
+        </Style>
+    </UserControl.Styles>
+
+    <!-- The whole canvas area. Pointer handlers live here, not on each box: one place decides
+         whether a press means "move a box", "draw an arrow", "select an arrow" or "pan". -->
+    <Panel x:Name="Viewport"
+           Background="{DynamicResource CanvasBackgroundBrush}"
+           ClipToBounds="True"
+           Focusable="True"
+           DragDrop.AllowDrop="True"
+           PointerPressed="OnViewportPointerPressed"
+           PointerMoved="OnViewportPointerMoved"
+           PointerReleased="OnViewportPointerReleased"
+           PointerCaptureLost="OnViewportPointerCaptureLost"
+           PointerWheelChanged="OnViewportPointerWheelChanged">
+
+        <!-- Bottom to top: dots, arrows, boxes, empty-state hint. -->
+        <controls:DotGrid Zoom="{Binding Zoom}"
+                          PanX="{Binding PanX}"
+                          PanY="{Binding PanY}"
+                          DotBrush="{DynamicResource CanvasDotBrush}"
+                          IsHitTestVisible="False" />
+
+        <controls:ConnectionsLayer Diagram="{Binding}"
+                                   ArrowBrush="{DynamicResource ArrowBrush}"
+                                   SelectedArrowBrush="{DynamicResource AccentBrush}"
+                                   IsHitTestVisible="False" />
+
+        <!-- The boxes. Its RenderTransform (pan + zoom) is set from code-behind. -->
+        <ItemsControl x:Name="ComponentsHost" ItemsSource="{Binding Components}" RenderTransformOrigin="0,0">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <Canvas />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+
+            <ItemsControl.Styles>
+                <!-- Each box sits in a ContentPresenter; place that at the box's X/Y on the Canvas. -->
+                <Style Selector="ContentPresenter" x:DataType="vm:ComponentNodeViewModel">
+                    <Setter Property="Canvas.Left" Value="{Binding X}" />
+                    <Setter Property="Canvas.Top" Value="{Binding Y}" />
+                </Style>
+            </ItemsControl.Styles>
+
+            <ItemsControl.ItemTemplate>
+                <DataTemplate x:DataType="vm:ComponentNodeViewModel">
+                    <Panel Classes="node"
+                           Classes.selected="{Binding IsSelected}"
+                           Width="{x:Static vm:ComponentNodeViewModel.NodeWidth}"
+                           Height="{x:Static vm:ComponentNodeViewModel.NodeHeight}">
+                        <Border Classes="body" BorderBrush="{Binding Category, Converter={StaticResource CategoryBrush}}">
+                            <DockPanel>
+                                <Border DockPanel.Dock="Top"
+                                        Height="5"
+                                        CornerRadius="6,6,0,0"
+                                        Background="{Binding Category, Converter={StaticResource CategoryBrush}}" />
+                                <StackPanel VerticalAlignment="Center" Spacing="3">
+                                    <Image Source="{Binding Type, Converter={StaticResource ComponentIcon}}"
+                                           Width="32"
+                                           Height="32"
+                                           HorizontalAlignment="Center" />
+                                    <TextBlock Text="{Binding Name}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{DynamicResource TextPrimaryBrush}"
+                                               HorizontalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis"
+                                               MaxWidth="124" />
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+
+                        <!-- Half outside the right edge. Drag it to another box to connect. -->
+                        <Ellipse Classes="connector"
+                                 Width="14"
+                                 Height="14"
+                                 Margin="0,0,-7,0"
+                                 HorizontalAlignment="Right"
+                                 VerticalAlignment="Center"
+                                 Cursor="Cross"
+                                 ToolTip.Tip="Drag to another component to connect" />
+                    </Panel>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <StackPanel IsVisible="{Binding IsEmpty}"
+                    IsHitTestVisible="False"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center"
+                    Spacing="6">
+            <TextBlock Text="Your canvas is empty"
+                       FontSize="18"
+                       FontWeight="SemiBold"
+                       Foreground="{DynamicResource TextBodyBrush}"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Drag a component from the left panel and drop it here."
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       HorizontalAlignment="Center" />
+            <TextBlock Text="Then drag the ● on a component's right edge to another component to connect them."
+                       Foreground="{DynamicResource TextSecondaryBrush}"
+                       HorizontalAlignment="Center" />
+        </StackPanel>
+    </Panel>
+</UserControl>

@@ -1,0 +1,47 @@
+<!--
+    The app's own colors, in a light and a dark version. Views use them as
+    {DynamicResource Name}: "dynamic" means the view picks up the other version as soon
+    as the theme changes, without restarting the app.
+
+    The Fluent theme already colors standard controls (menus, buttons, scroll bars).
+    These are only the colors we chose ourselves. Category colors stay in
+    CategoryBrushConverter, and icon colors in Icons.axaml: both are the same in both themes.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+            <SolidColorBrush x:Key="CanvasBackgroundBrush" Color="#F8FAFC" />
+            <SolidColorBrush x:Key="CanvasDotBrush" Color="#CBD5E1" />
+            <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#F1F5F9" />
+            <SolidColorBrush x:Key="PanelBorderBrush" Color="#E2E8F0" />
+            <SolidColorBrush x:Key="NodeBackgroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="PaletteItemBackgroundBrush" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="PaletteItemBorderBrush" Color="#E2E8F0" />
+            <SolidColorBrush x:Key="PaletteItemHoverBackgroundBrush" Color="#EEF2FF" />
+            <SolidColorBrush x:Key="PaletteItemHoverBorderBrush" Color="#A5B4FC" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0F172A" />
+            <SolidColorBrush x:Key="TextBodyBrush" Color="#1E293B" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#64748B" />
+            <SolidColorBrush x:Key="ArrowBrush" Color="#475569" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#2563EB" />
+        </ResourceDictionary>
+
+        <ResourceDictionary x:Key="Dark">
+            <SolidColorBrush x:Key="CanvasBackgroundBrush" Color="#0F172A" />
+            <SolidColorBrush x:Key="CanvasDotBrush" Color="#334155" />
+            <SolidColorBrush x:Key="PanelBackgroundBrush" Color="#1E293B" />
+            <SolidColorBrush x:Key="PanelBorderBrush" Color="#334155" />
+            <SolidColorBrush x:Key="NodeBackgroundBrush" Color="#1E293B" />
+            <SolidColorBrush x:Key="PaletteItemBackgroundBrush" Color="#334155" />
+            <SolidColorBrush x:Key="PaletteItemBorderBrush" Color="#475569" />
+            <SolidColorBrush x:Key="PaletteItemHoverBackgroundBrush" Color="#312E81" />
+            <SolidColorBrush x:Key="PaletteItemHoverBorderBrush" Color="#818CF8" />
+            <SolidColorBrush x:Key="TextPrimaryBrush" Color="#F1F5F9" />
+            <SolidColorBrush x:Key="TextBodyBrush" Color="#E2E8F0" />
+            <SolidColorBrush x:Key="TextSecondaryBrush" Color="#94A3B8" />
+            <SolidColorBrush x:Key="ArrowBrush" Color="#94A3B8" />
+            <SolidColorBrush x:Key="AccentBrush" Color="#60A5FA" />
+        </ResourceDictionary>
+    </ResourceDictionary.ThemeDictionaries>
+</ResourceDictionary>

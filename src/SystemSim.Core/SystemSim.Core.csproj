@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Plain C# class library: model, simulation and file format.
+       It must never reference Avalonia (see ArchitectureTests). -->
+
+</Project>

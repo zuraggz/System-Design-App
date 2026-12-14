@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SystemSim.App/SystemSim.App.csproj" />
+    <Project Path="src/SystemSim.Core/SystemSim.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SystemSim.Core.Tests/SystemSim.Core.Tests.csproj" />
+  </Folder>
+</Solution>

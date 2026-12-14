@@ -1,0 +1,22 @@
+<!-- A small "OK" message box (Avalonia has none built in). Open it with MessageWindow.ShowAsync. -->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="SystemSim.App.Views.MessageWindow"
+        Width="400"
+        SizeToContent="Height"
+        CanResize="False"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner">
+
+    <StackPanel Margin="20" Spacing="20">
+        <TextBlock x:Name="MessageText" TextWrapping="Wrap" />
+
+        <Button Content="OK"
+                MinWidth="80"
+                HorizontalContentAlignment="Center"
+                HorizontalAlignment="Right"
+                IsDefault="True"
+                IsCancel="True"
+                Click="OnOkClick" />
+    </StackPanel>
+</Window>
